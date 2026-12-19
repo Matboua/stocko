@@ -1,0 +1,36 @@
+@model IEnumerable<(Produit Article, string Categorie, string Fournisseur)>
+@{ ViewData["Title"] = "Produits"; }
+<div class="actions">
+    <form asp-action="Index" method="get" class="actions">
+        <input type="search" name="recherche" value="@ViewData["Recherche"]"
+               placeholder="Nom du produit" aria-label="Nom du produit" />
+        <button>Rechercher</button>
+        <a asp-action="Index">Réinitialiser</a>
+    </form>
+    <a class="bouton" asp-action="Create">Ajouter un produit</a>
+</div>
+@if (!Model.Any())
+{
+    <p>Aucun produit trouvé.</p>
+}
+else
+{
+    <table>
+        <thead>
+            <tr><th>Nom</th><th>Catégorie</th><th>Fournisseur</th><th>Prix</th><th>Stock</th><th>Actions</th></tr>
+        </thead>
+        <tbody>
+        @foreach (var ligne in Model)
+        {
+            <tr>
+                <td>@ligne.Article.Nom</td>
+                <td>@ligne.Categorie</td>
+                <td>@ligne.Fournisseur</td>
+                <td class="prix">@ligne.Article.Prix.ToString("N2") DH</td>
+                <td>@ligne.Article.Quantite</td>
+                <td><partial name="_Actions" model="ligne.Article.Id" /></td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}

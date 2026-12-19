@@ -1,0 +1,21 @@
+@model Produit
+<div asp-validation-summary="ModelOnly"></div>
+<label asp-for="Nom"></label>
+<input asp-for="Nom" />
+<span asp-validation-for="Nom"></span>
+<label asp-for="Prix">Prix (DH)</label>
+<input asp-for="Prix" type="number" min="0.01" step="0.01" />
+<span asp-validation-for="Prix"></span>
+<label asp-for="CategorieId"></label>
+<select asp-for="CategorieId" asp-items="ViewBag.Categories">
+    <option value="0">Choisir une catégorie</option>
+</select>
+<span asp-validation-for="CategorieId"></span>
+<label asp-for="FournisseurId"></label>
+<select asp-for="FournisseurId" asp-items="ViewBag.Fournisseurs">
+    <option value="0">Choisir un fournisseur</option>
+</select>
+<span asp-validation-for="FournisseurId"></span>
+<label for="stock">Quantité en stock</label>
+<input id="stock" value="@Model.Quantite" readonly />
+<p>Seuls les mouvements de stock modifient cette quantité.</p>

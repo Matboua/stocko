@@ -1,0 +1,4 @@
+@model Categorie
+@{ ViewData["Title"] = "Supprimer la catégorie"; }
+<p>Voulez-vous supprimer la catégorie « @Model.Nom » ?</p>
+<partial name="_Confirmation" model="Model.Id" />

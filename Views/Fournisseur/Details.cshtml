@@ -1,0 +1,9 @@
+@model Fournisseur
+@{ ViewData["Title"] = "Détails du fournisseur"; }
+<dl>
+    <dt>Nom</dt><dd>@Model.Nom</dd>
+    <dt>Téléphone</dt><dd>@Model.Telephone</dd>
+    <dt>Adresse e-mail</dt><dd>@Model.Email</dd>
+</dl>
+<a asp-action="Edit" asp-route-id="@Model.Id" class="bouton">Modifier</a>
+<a asp-action="Index">Retour aux fournisseurs</a>

@@ -1,0 +1,24 @@
+@model IEnumerable<Fournisseur>
+@{ ViewData["Title"] = "Fournisseurs"; }
+<a class="bouton" asp-action="Create">Ajouter un fournisseur</a>
+@if (!Model.Any())
+{
+    <p>Aucun fournisseur enregistré.</p>
+}
+else
+{
+    <table>
+        <thead><tr><th>Nom</th><th>Téléphone</th><th>Adresse e-mail</th><th>Actions</th></tr></thead>
+        <tbody>
+        @foreach (var fournisseur in Model)
+        {
+            <tr>
+                <td>@fournisseur.Nom</td>
+                <td>@fournisseur.Telephone</td>
+                <td>@fournisseur.Email</td>
+                <td><partial name="_Actions" model="fournisseur.Id" /></td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}

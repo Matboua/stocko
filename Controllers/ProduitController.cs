@@ -22,18 +22,22 @@ public class ProduitController(IConfiguration configuration) : Controller
 
     public IActionResult Index(string? recherche)
     {
-        var produits = new List<Produit>();
+        ViewData["Recherche"] = recherche;
+        var produits = new List<(Produit Article, string Categorie, string Fournisseur)>();
         using var cn = new SqlConnection(connexion);
         using var cmd = new SqlCommand("""
-            SELECT Id, Nom, Prix, Quantite, CategorieId, FournisseurId FROM dbo.Produit
-            WHERE @Nom = N'' OR CHARINDEX(@Nom, Nom) > 0
-            ORDER BY Nom
+            SELECT p.Id, p.Nom, p.Prix, p.Quantite, p.CategorieId, p.FournisseurId, c.Nom, f.Nom
+            FROM dbo.Produit p
+            JOIN dbo.Categorie c ON c.Id = p.CategorieId
+            JOIN dbo.Fournisseur f ON f.Id = p.FournisseurId
+            WHERE @Nom = N'' OR CHARINDEX(@Nom, p.Nom) > 0
+            ORDER BY p.Nom
             """, cn);
         cmd.Parameters.AddWithValue("@Nom", recherche?.Trim() ?? "");
         cn.Open();
         using SqlDataReader reader = cmd.ExecuteReader();
         while (reader.Read())
-            produits.Add(Lire(reader));
+            produits.Add((Lire(reader), reader.GetString(6), reader.GetString(7)));
 
         return View(produits);
     }
@@ -42,12 +46,21 @@ public class ProduitController(IConfiguration configuration) : Controller
     {
         using var cn = new SqlConnection(connexion);
         using var cmd = new SqlCommand("""
-            SELECT Id, Nom, Prix, Quantite, CategorieId, FournisseurId FROM dbo.Produit WHERE Id = @Id
+            SELECT p.Id, p.Nom, p.Prix, p.Quantite, p.CategorieId, p.FournisseurId, c.Nom, f.Nom
+            FROM dbo.Produit p
+            JOIN dbo.Categorie c ON c.Id = p.CategorieId
+            JOIN dbo.Fournisseur f ON f.Id = p.FournisseurId
+            WHERE p.Id = @Id
             """, cn);
         cmd.Parameters.AddWithValue("@Id", id);
         cn.Open();
         using SqlDataReader reader = cmd.ExecuteReader();
-        return reader.Read() ? Lire(reader) : null;
+        if (!reader.Read())
+            return null;
+
+        ViewData["Categorie"] = reader.GetString(6);
+        ViewData["Fournisseur"] = reader.GetString(7);
+        return Lire(reader);
     }
 
     private IActionResult Formulaire(Produit produit)
@@ -95,6 +108,12 @@ public class ProduitController(IConfiguration configuration) : Controller
     {
         if (id != produit.Id)
             return BadRequest();
+
+        // Le stock est exclu du formulaire et doit rester visible si la validation échoue.
+        var actuel = Trouver(id);
+        if (actuel is null)
+            return NotFound();
+        produit.Quantite = actuel.Quantite;
 
         return Enregistrer(produit, """
             UPDATE dbo.Produit SET Nom = @Nom, Prix = @Prix,

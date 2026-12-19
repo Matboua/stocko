@@ -1,0 +1,11 @@
+@model Categorie
+@{ ViewData["Title"] = "Modifier la catégorie"; }
+<form asp-action="Edit" asp-route-id="@Model.Id" method="post">
+    <input asp-for="Id" type="hidden" />
+    <div asp-validation-summary="ModelOnly"></div>
+    <label asp-for="Nom"></label>
+    <input asp-for="Nom" />
+    <span asp-validation-for="Nom"></span>
+    <button>Enregistrer</button>
+    <a asp-action="Index">Annuler</a>
+</form>

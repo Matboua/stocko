@@ -1,0 +1,22 @@
+@model IEnumerable<Categorie>
+@{ ViewData["Title"] = "Catégories"; }
+<a class="bouton" asp-action="Create">Ajouter une catégorie</a>
+@if (!Model.Any())
+{
+    <p>Aucune catégorie enregistrée.</p>
+}
+else
+{
+    <table>
+        <thead><tr><th>Nom</th><th>Actions</th></tr></thead>
+        <tbody>
+        @foreach (var categorie in Model)
+        {
+            <tr>
+                <td>@categorie.Nom</td>
+                <td><partial name="_Actions" model="categorie.Id" /></td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}

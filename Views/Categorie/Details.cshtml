@@ -1,0 +1,5 @@
+@model Categorie
+@{ ViewData["Title"] = "Détails de la catégorie"; }
+<p>Nom : <strong>@Model.Nom</strong></p>
+<a class="bouton" asp-action="Edit" asp-route-id="@Model.Id">Modifier</a>
+<a asp-action="Index">Retour aux catégories</a>

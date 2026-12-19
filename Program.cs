@@ -1,7 +1,13 @@
 using Microsoft.Data.SqlClient;
 
 var builder = WebApplication.CreateBuilder(args);
-builder.Services.AddControllersWithViews();
+builder.Services.AddControllersWithViews(options =>
+{
+    var messages = options.ModelBindingMessageProvider;
+    messages.SetValueMustNotBeNullAccessor(_ => "Ce champ est obligatoire.");
+    messages.SetAttemptedValueIsInvalidAccessor((_, champ) => $"Valeur invalide pour le champ « {champ} ».");
+    messages.SetValueMustBeANumberAccessor(champ => $"Le champ « {champ} » doit être un nombre.");
+});
 
 if (args.Contains("--test-db"))
 {
@@ -14,5 +20,7 @@ if (args.Contains("--test-db"))
 }
 
 var app = builder.Build();
-app.MapDefaultControllerRoute();
+app.UseRequestLocalization("fr-FR");
+app.UseStaticFiles();
+app.MapControllerRoute("default", "{controller=Produit}/{action=Index}/{id?}");
 app.Run();

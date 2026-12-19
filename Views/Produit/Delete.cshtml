@@ -1,0 +1,4 @@
+@model Produit
+@{ ViewData["Title"] = "Supprimer le produit"; }
+<p>Voulez-vous supprimer « @Model.Nom » (@ViewData["Categorie"], @ViewData["Fournisseur"]) ?</p>
+<partial name="_Confirmation" model="Model.Id" />

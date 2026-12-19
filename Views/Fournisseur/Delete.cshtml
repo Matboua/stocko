@@ -1,0 +1,4 @@
+@model Fournisseur
+@{ ViewData["Title"] = "Supprimer le fournisseur"; }
+<p>Voulez-vous supprimer le fournisseur « @Model.Nom » (@Model.Email) ?</p>
+<partial name="_Confirmation" model="Model.Id" />

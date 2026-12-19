@@ -1,0 +1,7 @@
+@model Fournisseur
+@{ ViewData["Title"] = "Ajouter un fournisseur"; }
+<form asp-action="Create" method="post">
+    <partial name="_Champs" />
+    <button>Ajouter</button>
+    <a asp-action="Index">Annuler</a>
+</form>

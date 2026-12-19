@@ -12,24 +12,27 @@ public class MouvementStockController(IConfiguration configuration) : Controller
 
     public IActionResult Index()
     {
-        var mouvements = new List<MouvementStock>();
+        var mouvements = new List<(MouvementStock Mouvement, string Produit)>();
         using var cn = new SqlConnection(connexion);
         using var cmd = new SqlCommand("""
-            SELECT Id, ProduitId, [Type], Quantite, [Date] FROM dbo.MouvementStock
-            ORDER BY [Date] DESC, Id DESC
+            SELECT m.Id, m.ProduitId, m.[Type], m.Quantite, m.[Date], p.Nom
+            FROM dbo.MouvementStock m
+            JOIN dbo.Produit p ON p.Id = m.ProduitId
+            ORDER BY m.[Date] DESC, m.Id DESC
             """, cn);
         cn.Open();
         using SqlDataReader reader = cmd.ExecuteReader();
         while (reader.Read())
         {
-            mouvements.Add(new MouvementStock
+            var mouvement = new MouvementStock
             {
                 Id = reader.GetInt32(0),
                 ProduitId = reader.GetInt32(1),
                 Type = reader.GetString(2),
                 Quantite = reader.GetInt32(3),
                 Date = reader.GetDateTime(4)
-            });
+            };
+            mouvements.Add((mouvement, reader.GetString(5)));
         }
         return View(mouvements);
     }

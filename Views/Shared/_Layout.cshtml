@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] · Stocko</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+<header>
+    <nav aria-label="Navigation principale">
+        <strong>Stocko</strong>
+        <a asp-controller="Produit" asp-action="Index">Produits</a>
+        <a asp-controller="Categorie" asp-action="Index">Catégories</a>
+        <a asp-controller="Fournisseur" asp-action="Index">Fournisseurs</a>
+        <a asp-controller="MouvementStock" asp-action="Index">Mouvements de stock</a>
+    </nav>
+</header>
+<main>
+    <h1>@ViewData["Title"]</h1>
+    @if (TempData["Erreur"] is string erreur)
+    {
+        <p class="erreur" role="alert">@erreur</p>
+    }
+    @RenderBody()
+</main>
+</body>
+</html>

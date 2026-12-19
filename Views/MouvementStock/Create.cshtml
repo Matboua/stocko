@@ -1,0 +1,22 @@
+@model MouvementStock
+@{ ViewData["Title"] = "Enregistrer un mouvement"; }
+<form asp-action="Create" method="post">
+    <div asp-validation-summary="ModelOnly"></div>
+    <label asp-for="ProduitId"></label>
+    <select asp-for="ProduitId" asp-items="ViewBag.Produits">
+        <option value="0">Choisir un produit</option>
+    </select>
+    <span asp-validation-for="ProduitId"></span>
+    <label asp-for="Type">Type de mouvement</label>
+    <select asp-for="Type">
+        <option value="">Choisir un type</option>
+        <option>Entrée</option>
+        <option>Sortie</option>
+    </select>
+    <span asp-validation-for="Type"></span>
+    <label asp-for="Quantite"></label>
+    <input asp-for="Quantite" min="1" />
+    <span asp-validation-for="Quantite"></span>
+    <button>Enregistrer</button>
+    <a asp-action="Index">Annuler</a>
+</form>
