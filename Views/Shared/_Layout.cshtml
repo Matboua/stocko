@@ -1,3 +1,12 @@
+@{
+    var sections = new[]
+    {
+        ("Dashboard", "Tableau de bord"), ("Produit", "Produits"),
+        ("Categorie", "Catégories"), ("Fournisseur", "Fournisseurs"),
+        ("MouvementStock", "Mouvements de stock")
+    };
+    var module = ViewContext.RouteData.Values["controller"]?.ToString();
+}
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -7,22 +16,35 @@
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
 </head>
 <body>
-<header>
+<aside>
+    <a class="marque" asp-controller="Dashboard" asp-action="Index">
+        <span class="icone"><partial name="_Icone" model='"Stock"' /></span>Stocko
+    </a>
     <nav aria-label="Navigation principale">
-        <strong>Stocko</strong>
-        <a asp-controller="Produit" asp-action="Index">Produits</a>
-        <a asp-controller="Categorie" asp-action="Index">Catégories</a>
-        <a asp-controller="Fournisseur" asp-action="Index">Fournisseurs</a>
-        <a asp-controller="MouvementStock" asp-action="Index">Mouvements de stock</a>
+        @foreach (var (controleur, titre) in sections)
+        {
+            <a asp-controller="@controleur" asp-action="Index"
+               aria-current="@(module == controleur ? "page" : null)">
+                <partial name="_Icone" model="controleur" />@titre
+            </a>
+        }
     </nav>
-</header>
+</aside>
 <main>
-    <h1>@ViewData["Title"]</h1>
+    <header>
+        <h1>@ViewData["Title"]</h1>
+        @if (module == "Dashboard")
+        {
+            <span class="date"><partial name="_Icone" model='"Date"' />@DateTime.Today.ToString("dddd d MMMM yyyy")</span>
+        }
+    </header>
     @if (TempData["Erreur"] is string erreur)
     {
         <p class="erreur" role="alert">@erreur</p>
     }
-    @RenderBody()
+    <div class="@ViewContext.RouteData.Values["action"]">
+        @RenderBody()
+    </div>
 </main>
 </body>
 </html>

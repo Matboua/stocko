@@ -1,0 +1,20 @@
+@model string
+@{
+    var trace = Model switch
+    {
+        "Dashboard" => "M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z",
+        "Produit" => "M12 2 3 7v10l9 5 9-5V7z M3 7l9 5 9-5 M12 12v10 M7.5 4.5l9 5",
+        "Categorie" => "M3 4h7l2 3h9v13H3z M3 10h18",
+        "Fournisseur" => "M2 17V5h12v12H8 M14 9h5l3 4v4h-1 M14 17h2 M8 18a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0 M21 18a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0",
+        "MouvementStock" => "M3 7h18l-5-5 M21 17H3l5 5",
+        "Stock" => "M12 2 2 7l10 5 10-5z M2 12l10 5 10-5 M2 17l10 5 10-5",
+        "Alerte" => "M12 3 1.5 21h21z M12 10v4 M12 17v.2",
+        "Valeur" => "M20 8V5H5a2 2 0 0 0 0 4h16v11H5a2 2 0 0 1-2-2V7 M21 12h-6v5h6",
+        "Date" => "M3 5h18v16H3z M7 3v4 M17 3v4 M3 10h18",
+        _ => ""
+    };
+}
+<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+     stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="@trace" />
+</svg>

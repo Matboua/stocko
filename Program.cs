@@ -22,5 +22,5 @@ if (args.Contains("--test-db"))
 var app = builder.Build();
 app.UseRequestLocalization("fr-FR");
 app.UseStaticFiles();
-app.MapControllerRoute("default", "{controller=Produit}/{action=Index}/{id?}");
+app.MapControllerRoute("default", "{controller=Dashboard}/{action=Index}/{id?}");
 app.Run();

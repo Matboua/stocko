@@ -6,7 +6,7 @@
     <dt>Catégorie</dt><dd>@ViewData["Categorie"]</dd>
     <dt>Fournisseur</dt><dd>@ViewData["Fournisseur"]</dd>
     <dt>Prix</dt><dd>@Model.Prix.ToString("N2") DH</dd>
-    <dt>Quantité en stock</dt><dd>@Model.Quantite</dd>
+    <dt>Quantité en stock</dt><dd><partial name="_Stock" model="Model" /></dd>
 </dl>
 <a asp-action="Edit" asp-route-id="@Model.Id" class="bouton">Modifier</a>
 <a asp-action="Index" asp-route-archives="@(!Model.Actif)">Retour aux produits</a>

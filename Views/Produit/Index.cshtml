@@ -22,7 +22,7 @@
 }
 else
 {
-    <table>
+    <div class="tableau"><table>
         <thead>
             <tr><th>Nom</th><th>Catégorie</th><th>Fournisseur</th><th>Prix</th><th>Stock</th><th>Actions</th></tr>
         </thead>
@@ -34,7 +34,7 @@ else
                 <td>@ligne.Categorie</td>
                 <td>@ligne.Fournisseur</td>
                 <td class="prix">@ligne.Article.Prix.ToString("N2") DH</td>
-                <td>@ligne.Article.Quantite</td>
+                <td><partial name="_Stock" model="ligne.Article" /></td>
                 <td>
                     <partial name="_Actions" model="ligne.Article.Id" />
                     @if (!ligne.Article.Actif)
@@ -53,5 +53,5 @@ else
             </tr>
         }
         </tbody>
-    </table>
+    </table></div>
 }

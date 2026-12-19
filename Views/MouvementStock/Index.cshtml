@@ -1,24 +1,4 @@
 @model IEnumerable<(MouvementStock Mouvement, string Produit)>
 @{ ViewData["Title"] = "Mouvements de stock"; }
 <a asp-action="Create" class="bouton">Enregistrer un mouvement</a>
-@if (!Model.Any())
-{
-    <p>Aucun mouvement enregistré.</p>
-}
-else
-{
-    <table>
-        <thead><tr><th>Date et heure</th><th>Produit</th><th>Type</th><th>Quantité</th></tr></thead>
-        <tbody>
-        @foreach (var ligne in Model)
-        {
-            <tr>
-                <td>@ligne.Mouvement.Date.ToString("dd/MM/yyyy HH:mm")</td>
-                <td>@ligne.Produit</td>
-                <td>@ligne.Mouvement.Type</td>
-                <td>@ligne.Mouvement.Quantite</td>
-            </tr>
-        }
-        </tbody>
-    </table>
-}
+<partial name="_Mouvements" model="Model" />

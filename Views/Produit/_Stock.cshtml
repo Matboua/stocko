@@ -1,0 +1,17 @@
+@model Produit
+@if (!Model.Actif)
+{
+    <span class="badge">@Model.Quantite · Archivé</span>
+}
+else if (Model.Quantite == 0)
+{
+    <span class="badge rouge">0 · Rupture</span>
+}
+else if (Model.Quantite <= 5)
+{
+    <span class="badge orange">@Model.Quantite · Faible</span>
+}
+else
+{
+    <span class="badge vert">@Model.Quantite · Disponible</span>
+}

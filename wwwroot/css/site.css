@@ -1,26 +1,159 @@
+:root {
+    --navy: #11233f;
+    --blue: #205be2;
+    --muted: #596b84;
+    --line: #e0e7f1;
+    --red: #b3293e;
+}
 * { box-sizing: border-box; }
-body { margin: 0; font: 1rem/1.5 system-ui, sans-serif; background: #f6f8fa; color: #1f3145; }
-header { background: #183447; }
-nav, main { max-width: 1120px; margin: auto; padding: 1rem; }
-nav, .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .9rem; }
-nav strong { font-size: 1.4rem; margin-right: 1rem; }
-nav, nav a { color: white; }
-main { overflow-x: auto; }
-h1 { font-size: 1.65rem; }
-a { color: #075d77; text-underline-offset: .2em; }
-table { border-collapse: collapse; margin-top: 1.4rem; width: 100%; background: white; }
-th, td { padding: .8rem; text-align: left; border-bottom: 1px solid #d6dfe5; }
-th, input[readonly] { background: #e7eef2; }
-.prix { white-space: nowrap; }
-form:not(.actions), dl { max-width: 32rem; padding: 1.3rem; background: white; border-radius: .5rem; }
-label, dt { font-weight: 600; display: block; }
-dd { margin: 0 0 .8rem; }
-input, select, button, .bouton { font: inherit; padding: .5rem .8rem; border-radius: .35rem; }
-input, select { max-width: 100%; border: 1px solid #8699ac; background: white; }
-form:not(.actions) input, form:not(.actions) select { width: 100%; margin: .3rem 0; }
-span[data-valmsg-for] { display: block; margin-bottom: 1rem; }
-button, .bouton { display: inline-block; border: none; background: #096857; color: white; cursor: pointer; text-decoration: none; margin-right: .5rem; }
-button:hover, .bouton:hover { background: #134737; }
-.danger, .erreur, .field-validation-error, .validation-summary-errors { color: #a11d2c; }
-button.danger { background: #a11d2c; color: white; }
-.input-validation-error { border-color: #a11d2c; }
+body {
+    margin: 0;
+    background: #f4f7fc;
+    color: var(--navy);
+    font: 15px/1.5 system-ui, sans-serif;
+}
+a { color: var(--blue); text-decoration: none; font-weight: 600; }
+a:hover { text-decoration: underline; }
+:focus-visible { outline: 3px solid #63abff; outline-offset: 2px; }
+svg { flex-shrink: 0; }
+aside {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: 248px;
+    background: var(--navy);
+    padding: 28px 16px;
+    overflow-y: auto;
+}
+.marque, nav a, .date, .actions, header { display: flex; align-items: center; gap: 12px; }
+.marque { color: white; font-size: 26px; font-weight: 750; letter-spacing: -1px; margin: 0 12px 40px; }
+.icone {
+    display: inline-grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 11px;
+    background: #e7efff;
+    color: var(--blue);
+}
+.marque .icone, nav a[aria-current] { background: var(--blue); color: white; }
+.marque svg { width: 26px; height: 26px; }
+nav { display: grid; gap: 7px; }
+nav a { color: #cad6eb; border-radius: 9px; padding: 14px 12px; font-size: 14px; }
+nav a:hover, .marque:hover { color: white; text-decoration: none; }
+nav a:hover:not([aria-current]) { background: #203758; }
+main { margin-left: 248px; padding: 40px clamp(24px, 3vw, 56px); }
+main > * { max-width: 1420px; margin-inline: auto; }
+header { justify-content: space-between; flex-wrap: wrap; }
+main > header { margin-bottom: 28px; }
+h1, h2 { margin: 0; line-height: 1.2; letter-spacing: -.035em; }
+h1 { font-size: clamp(25px, 2.4vw, 34px); }
+h2 { font-size: 20px; }
+.date { color: var(--muted); font-size: 14px; gap: 8px; }
+.indicateurs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin-bottom: 28px; }
+article, .carte, .Index > .tableau, .Create, .Edit, .Details, .Delete {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 15px;
+    box-shadow: 0 3px 10px #16336406;
+}
+article { padding: 22px; font-size: 14px; font-weight: 550; color: var(--muted); }
+article .icone { display: grid; margin-bottom: 16px; }
+article strong {
+    display: block;
+    margin-top: 5px;
+    font-size: clamp(21px, 2vw, 32px);
+    letter-spacing: -.035em;
+    line-height: 1.25;
+    color: var(--navy);
+    overflow-wrap: anywhere;
+}
+small { font-size: .65em; letter-spacing: 0; }
+.carte header { padding: 22px 24px; }
+.carte p { padding: 0 24px 16px; }
+.tableau { overflow-x: auto; border-radius: 0 0 15px 15px; }
+.Index > .tableau { margin-top: 22px; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; font-variant-numeric: tabular-nums; }
+th, td { padding: 17px 20px; text-align: left; }
+th { background: #f8fafe; color: var(--muted); font-size: 13px; font-weight: 600; }
+td { border-top: 1px solid #eaf0f7; color: #445670; }
+td:first-child { color: var(--navy); font-weight: 600; overflow-wrap: anywhere; min-width: 130px; }
+tbody tr:hover { background: #f8faff; }
+.prix, .badge { white-space: nowrap; }
+.badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 650;
+    background: #e9edf4;
+    color: #52617a;
+}
+.vert { background: #ddf7ed; color: #087455; }
+.rouge { background: #ffebee; color: var(--red); }
+.orange { background: #fff1d9; color: #975200; }
+.violet { background: #f0ebff; color: #7041cb; }
+.actions { flex-wrap: wrap; }
+.Index > .actions { justify-content: space-between; }
+td .actions { font-size: 13px; gap: 9px; }
+td form button { padding: 4px 10px; color: #204caa; background: #edf3ff; margin-top: 6px; }
+.Create, .Edit, .Details, .Delete { max-width: 640px; padding: clamp(18px, 3vw, 34px); margin-left: max(0px, (100% - 1420px) / 2); }
+label, dt { display: block; font-weight: 600; margin-bottom: 6px; }
+dd { margin: 0 0 18px; overflow-wrap: anywhere; }
+dl, .Delete p { margin: 0 0 24px; overflow-wrap: anywhere; }
+form p { color: var(--muted); font-size: 14px; }
+input, select, button, .bouton {
+    max-width: 100%;
+    font: inherit;
+    font-size: 14px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+}
+input, select { background: white; border-color: #c8d3e2; color: var(--navy); }
+input[readonly] { background: #f3f6fb; color: var(--muted); }
+form:not(.actions) input, form:not(.actions) select { width: 100%; }
+span[data-valmsg-for] { display: block; margin-bottom: 18px; }
+button, .bouton { display: inline-block; color: white; font-weight: 600; background: var(--blue); cursor: pointer; }
+button:hover, .bouton:hover { background: #1648b5; color: white; text-decoration: none; }
+form:not(.actions) button, .Details .bouton { margin-right: 14px; }
+.danger, .erreur, .field-validation-error, .validation-summary-errors { color: var(--red); }
+.erreur { padding: 12px; background: #ffebee; border-radius: 10px; }
+button.danger { background: var(--red); color: white; }
+.input-validation-error { border-color: var(--red); }
+
+@media (max-width: 1120px) {
+    .indicateurs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 850px) {
+    aside { position: static; width: auto; padding: 14px; }
+    .marque { margin: 0 0 14px; font-size: 22px; }
+    nav { display: flex; flex-wrap: wrap; gap: 4px; }
+    nav a { padding: 9px; gap: 6px; }
+    main { margin: 0; padding: 24px 16px; }
+}
+@media (max-width: 600px) {
+    nav a { font-size: 13px; }
+    nav svg { width: 16px; }
+    .indicateurs { gap: 10px; margin-bottom: 18px; }
+    article { padding: 13px; font-size: 13px; }
+    article .icone { margin-bottom: 10px; }
+    .carte header { padding: 16px 12px; font-size: 13px; }
+    h2 { font-size: 17px; }
+    th, td { padding: 12px; }
+    .Index > .actions form { width: 100%; }
+    .Index > .actions input, .Index > .actions select { width: 100%; }
+}
+@media (max-width: 600px) {
+    .historique table, .historique tbody { display: block; }
+    .historique thead { position: absolute; clip-path: inset(100%); }
+    .historique tr {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+        border-top: 1px solid var(--line);
+        padding: 10px 12px;
+    }
+    .historique td { border: none; padding: 3px 0; min-width: 0; }
+    .historique td:last-child { grid-area: 2 / 1; font-size: 12px; }
+    .historique td:nth-child(2), .historique td:nth-child(3) { text-align: right; }
+}

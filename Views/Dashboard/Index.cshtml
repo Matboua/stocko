@@ -1,0 +1,31 @@
+@model IEnumerable<(MouvementStock Mouvement, string Produit)>
+@{ ViewData["Title"] = "Tableau de bord"; }
+<section class="indicateurs" aria-label="Synthèse du stock">
+    <article>
+        <span class="icone"><partial name="_Icone" model='"Produit"' /></span>
+        Produits actifs
+        <strong>@ViewBag.ProduitsActifs.ToString("N0")</strong>
+    </article>
+    <article>
+        <span class="icone violet"><partial name="_Icone" model='"Stock"' /></span>
+        Unités en stock
+        <strong>@ViewBag.Unites.ToString("N0")</strong>
+    </article>
+    <article>
+        <span class="icone orange"><partial name="_Icone" model='"Alerte"' /></span>
+        Stock faible (≤ 5)
+        <strong>@ViewBag.StockFaible.ToString("N0")</strong>
+    </article>
+    <article>
+        <span class="icone vert"><partial name="_Icone" model='"Valeur"' /></span>
+        Valeur du stock
+        <strong>@ViewBag.Valeur.ToString("N2") <small>DH</small></strong>
+    </article>
+</section>
+<section class="carte">
+    <header>
+        <h2>Derniers mouvements</h2>
+        <a asp-controller="MouvementStock" asp-action="Index">Voir tout →</a>
+    </header>
+    <partial name="_Mouvements" model="Model" />
+</section>

@@ -1,0 +1,25 @@
+@model IEnumerable<(MouvementStock Mouvement, string Produit)>
+@if (!Model.Any())
+{
+    <p>Aucun mouvement enregistré.</p>
+}
+else
+{
+    <div class="tableau historique">
+        <table>
+            <thead><tr><th>Produit</th><th>Type</th><th>Quantité</th><th>Date et heure</th></tr></thead>
+            <tbody>
+            @foreach (var ligne in Model)
+            {
+                var entree = ligne.Mouvement.Type == "Entrée";
+                <tr>
+                    <td>@ligne.Produit</td>
+                    <td><span class="badge @(entree ? "vert" : "rouge")">@(entree ? "↙" : "↗") @ligne.Mouvement.Type</span></td>
+                    <td>@(entree ? "+" : "−")@ligne.Mouvement.Quantite</td>
+                    <td>@ligne.Mouvement.Date.ToString("dd MMM yyyy · HH:mm")</td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+}
