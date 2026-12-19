@@ -1,7 +1,14 @@
 @model IEnumerable<(Produit Article, string Categorie, string Fournisseur)>
-@{ ViewData["Title"] = "Produits"; }
+@{
+    bool archives = ViewData["Archives"] is true;
+    ViewData["Title"] = archives ? "Produits archivés" : "Produits";
+}
 <div class="actions">
     <form asp-action="Index" method="get" class="actions">
+        <select name="archives" aria-label="État des produits">
+            <option value="false" selected="@(!archives)">Produits actifs</option>
+            <option value="true" selected="@archives">Produits archivés</option>
+        </select>
         <input type="search" name="recherche" value="@ViewData["Recherche"]"
                placeholder="Nom du produit" aria-label="Nom du produit" />
         <button>Rechercher</button>
@@ -28,7 +35,21 @@ else
                 <td>@ligne.Fournisseur</td>
                 <td class="prix">@ligne.Article.Prix.ToString("N2") DH</td>
                 <td>@ligne.Article.Quantite</td>
-                <td><partial name="_Actions" model="ligne.Article.Id" /></td>
+                <td>
+                    <partial name="_Actions" model="ligne.Article.Id" />
+                    @if (!ligne.Article.Actif)
+                    {
+                        <form class="actions" asp-action="Restaurer" asp-route-id="@ligne.Article.Id" method="post">
+                            <button>Restaurer</button>
+                        </form>
+                    }
+                    else if (ligne.Article.Quantite == 0)
+                    {
+                        <form class="actions" asp-action="Archiver" asp-route-id="@ligne.Article.Id" method="post">
+                            <button>Archiver</button>
+                        </form>
+                    }
+                </td>
             </tr>
         }
         </tbody>

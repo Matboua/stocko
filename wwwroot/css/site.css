@@ -17,7 +17,7 @@ label, dt { font-weight: 600; display: block; }
 dd { margin: 0 0 .8rem; }
 input, select, button, .bouton { font: inherit; padding: .5rem .8rem; border-radius: .35rem; }
 input, select { max-width: 100%; border: 1px solid #8699ac; background: white; }
-form:not(.actions) input, select { width: 100%; margin: .3rem 0; }
+form:not(.actions) input, form:not(.actions) select { width: 100%; margin: .3rem 0; }
 span[data-valmsg-for] { display: block; margin-bottom: 1rem; }
 button, .bouton { display: inline-block; border: none; background: #096857; color: white; cursor: pointer; text-decoration: none; margin-right: .5rem; }
 button:hover, .bouton:hover { background: #134737; }

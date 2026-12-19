@@ -41,7 +41,7 @@ public class MouvementStockController(IConfiguration configuration) : Controller
     {
         var produits = new List<SelectListItem>();
         using var cn = new SqlConnection(connexion);
-        using var cmd = new SqlCommand("SELECT Id, Nom FROM dbo.Produit ORDER BY Nom", cn);
+        using var cmd = new SqlCommand("SELECT Id, Nom FROM dbo.Produit WHERE Actif = 1 ORDER BY Nom", cn);
         cn.Open();
         using SqlDataReader reader = cmd.ExecuteReader();
         while (reader.Read())
@@ -66,12 +66,12 @@ public class MouvementStockController(IConfiguration configuration) : Controller
 
         // Deux sorties simultanées ne doivent pas utiliser le même stock initial.
         using var lecture = new SqlCommand(
-            "SELECT Quantite FROM dbo.Produit WITH (UPDLOCK) WHERE Id = @Id", cn, transaction);
+            "SELECT Quantite FROM dbo.Produit WITH (UPDLOCK) WHERE Id = @Id AND Actif = 1", cn, transaction);
         lecture.Parameters.AddWithValue("@Id", mouvement.ProduitId);
         if (lecture.ExecuteScalar() is not int stock)
         {
             transaction.Rollback();
-            ModelState.AddModelError(nameof(mouvement.ProduitId), "Ce produit n’existe plus.");
+            ModelState.AddModelError(nameof(mouvement.ProduitId), "Ce produit est archivé ou n’existe plus.");
             return Formulaire(mouvement);
         }
 

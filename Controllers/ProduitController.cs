@@ -17,27 +17,30 @@ public class ProduitController(IConfiguration configuration) : Controller
         Prix = reader.GetDecimal(2),
         Quantite = reader.GetInt32(3),
         CategorieId = reader.GetInt32(4),
-        FournisseurId = reader.GetInt32(5)
+        FournisseurId = reader.GetInt32(5),
+        Actif = reader.GetBoolean(6)
     };
 
-    public IActionResult Index(string? recherche)
+    public IActionResult Index(string? recherche, bool archives = false)
     {
         ViewData["Recherche"] = recherche;
+        ViewData["Archives"] = archives;
         var produits = new List<(Produit Article, string Categorie, string Fournisseur)>();
         using var cn = new SqlConnection(connexion);
         using var cmd = new SqlCommand("""
-            SELECT p.Id, p.Nom, p.Prix, p.Quantite, p.CategorieId, p.FournisseurId, c.Nom, f.Nom
+            SELECT p.Id, p.Nom, p.Prix, p.Quantite, p.CategorieId, p.FournisseurId, p.Actif, c.Nom, f.Nom
             FROM dbo.Produit p
             JOIN dbo.Categorie c ON c.Id = p.CategorieId
             JOIN dbo.Fournisseur f ON f.Id = p.FournisseurId
-            WHERE @Nom = N'' OR CHARINDEX(@Nom, p.Nom) > 0
+            WHERE p.Actif = @Actif AND (@Nom = N'' OR CHARINDEX(@Nom, p.Nom) > 0)
             ORDER BY p.Nom
             """, cn);
+        cmd.Parameters.AddWithValue("@Actif", !archives);
         cmd.Parameters.AddWithValue("@Nom", recherche?.Trim() ?? "");
         cn.Open();
         using SqlDataReader reader = cmd.ExecuteReader();
         while (reader.Read())
-            produits.Add((Lire(reader), reader.GetString(6), reader.GetString(7)));
+            produits.Add((Lire(reader), reader.GetString(7), reader.GetString(8)));
 
         return View(produits);
     }
@@ -46,7 +49,7 @@ public class ProduitController(IConfiguration configuration) : Controller
     {
         using var cn = new SqlConnection(connexion);
         using var cmd = new SqlCommand("""
-            SELECT p.Id, p.Nom, p.Prix, p.Quantite, p.CategorieId, p.FournisseurId, c.Nom, f.Nom
+            SELECT p.Id, p.Nom, p.Prix, p.Quantite, p.CategorieId, p.FournisseurId, p.Actif, c.Nom, f.Nom
             FROM dbo.Produit p
             JOIN dbo.Categorie c ON c.Id = p.CategorieId
             JOIN dbo.Fournisseur f ON f.Id = p.FournisseurId
@@ -58,8 +61,8 @@ public class ProduitController(IConfiguration configuration) : Controller
         if (!reader.Read())
             return null;
 
-        ViewData["Categorie"] = reader.GetString(6);
-        ViewData["Fournisseur"] = reader.GetString(7);
+        ViewData["Categorie"] = reader.GetString(7);
+        ViewData["Fournisseur"] = reader.GetString(8);
         return Lire(reader);
     }
 
@@ -114,6 +117,7 @@ public class ProduitController(IConfiguration configuration) : Controller
         if (actuel is null)
             return NotFound();
         produit.Quantite = actuel.Quantite;
+        produit.Actif = actuel.Actif;
 
         return Enregistrer(produit, """
             UPDATE dbo.Produit SET Nom = @Nom, Prix = @Prix,
@@ -147,6 +151,43 @@ public class ProduitController(IConfiguration configuration) : Controller
             ModelState.AddModelError("", "La catégorie ou le fournisseur sélectionné n’existe plus.");
             return Formulaire(produit);
         }
+        return RedirectToAction(nameof(Index), new { archives = !produit.Actif });
+    }
+
+    [HttpPost, ValidateAntiForgeryToken]
+    public IActionResult Archiver(int id)
+    {
+        if (!ModelState.IsValid)
+            return BadRequest();
+
+        // Tester le stock dans la mise à jour évite une course avec une entrée.
+        using var cn = new SqlConnection(connexion);
+        using var cmd = new SqlCommand("""
+            UPDATE dbo.Produit SET Actif = 0
+            WHERE Id = @Id AND Actif = 1 AND Quantite = 0
+            """, cn);
+        cmd.Parameters.AddWithValue("@Id", id);
+        cn.Open();
+        if (cmd.ExecuteNonQuery() == 0)
+            TempData["Erreur"] = "Seul un produit actif dont le stock est nul peut être archivé.";
+
+        return RedirectToAction(nameof(Index));
+    }
+
+    [HttpPost, ValidateAntiForgeryToken]
+    public IActionResult Restaurer(int id)
+    {
+        if (!ModelState.IsValid)
+            return BadRequest();
+
+        using var cn = new SqlConnection(connexion);
+        using var cmd = new SqlCommand(
+            "UPDATE dbo.Produit SET Actif = 1 WHERE Id = @Id AND Actif = 0", cn);
+        cmd.Parameters.AddWithValue("@Id", id);
+        cn.Open();
+        if (cmd.ExecuteNonQuery() == 0)
+            TempData["Erreur"] = "Ce produit est déjà actif ou n’existe plus.";
+
         return RedirectToAction(nameof(Index));
     }
 

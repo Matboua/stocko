@@ -27,7 +27,8 @@ CREATE TABLE dbo.Produit (
     Prix decimal(12,2) NOT NULL CHECK (Prix > 0),
     Quantite int NOT NULL DEFAULT 0 CHECK (Quantite >= 0),
     CategorieId int NOT NULL REFERENCES dbo.Categorie(Id),
-    FournisseurId int NOT NULL REFERENCES dbo.Fournisseur(Id)
+    FournisseurId int NOT NULL REFERENCES dbo.Fournisseur(Id),
+    Actif BIT NOT NULL DEFAULT 1
 );
 
 CREATE TABLE dbo.MouvementStock (

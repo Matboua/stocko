@@ -34,14 +34,20 @@ Prioritize the teacher's PDFs in `../ASP.NET + ADO.NET/`, especially
 
 ## Database
 
-Use exactly these four tables and columns. Each Id is a primary key.
+Use exactly four tables and 18 columns. Each Id is a primary key.
 
 | Table | Columns |
 | --- | --- |
 | Categorie | Id, Nom |
 | Fournisseur | Id, Nom, Telephone, Email |
-| Produit | Id, Nom, Prix, Quantite, CategorieId, FournisseurId |
+| Produit | Id, Nom, Prix, Quantite, CategorieId, FournisseurId, Actif |
 | MouvementStock | Id, ProduitId, Type, Quantite, Date |
 
 Produit.CategorieId references Categorie.Id and Produit.FournisseurId references
 Fournisseur.Id. MouvementStock.ProduitId references Produit.Id.
+
+Produit.Actif is BIT NOT NULL DEFAULT 1. Show active products by default.
+Only archive products with zero stock. Archive and restore through dedicated
+anti-forgery protected POST actions. Never bind Actif in ordinary forms.
+Reject movements for archived products while retaining all movement history
+and foreign key deletion restrictions.

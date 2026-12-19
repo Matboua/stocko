@@ -1,6 +1,7 @@
 @model Produit
 @{ ViewData["Title"] = "Détails du produit"; }
 <dl>
+    <dt>État</dt><dd>@(Model.Actif ? "Actif" : "Archivé")</dd>
     <dt>Nom</dt><dd>@Model.Nom</dd>
     <dt>Catégorie</dt><dd>@ViewData["Categorie"]</dd>
     <dt>Fournisseur</dt><dd>@ViewData["Fournisseur"]</dd>
@@ -8,4 +9,4 @@
     <dt>Quantité en stock</dt><dd>@Model.Quantite</dd>
 </dl>
 <a asp-action="Edit" asp-route-id="@Model.Id" class="bouton">Modifier</a>
-<a asp-action="Index">Retour aux produits</a>
+<a asp-action="Index" asp-route-archives="@(!Model.Actif)">Retour aux produits</a>

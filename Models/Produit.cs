@@ -27,4 +27,7 @@ public class Produit
     [Display(Name = "Fournisseur")]
     [Range(1, int.MaxValue, ErrorMessage = "Sélectionnez un fournisseur.")]
     public int FournisseurId { get; set; }
+
+    [BindNever]
+    public bool Actif { get; set; } = true;
 }
