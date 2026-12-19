@@ -1,0 +1,47 @@
+# Stocko
+
+Stocko is a small academic exam project for store and inventory management.
+Keep the code simple enough to explain in class. Use French for all user-facing
+text, including labels, navigation, validation messages and errors.
+
+## Scope and workflow
+
+- Phase 1 covers course review, environment checks, Git setup and documentation only.
+  Wait for a later phase before creating application code or database objects.
+- Obtain explicit confirmation before installing software or pushing to GitHub.
+- The intended origin is https://github.com/Matboua/stocko.git.
+- No SDK version was specified in the reviewed materials. .NET 10 LTS is
+  recommended pending confirmation.
+
+## Implementation rules for later phases
+
+Prioritize the teacher's PDFs in `../ASP.NET + ADO.NET/`, especially
+`Chap 2 - AspNet core CRUD ADO_NET.pdf` for data access and
+`Chap 1 - AspNet core MVC-Hightech.pdf` for MVC, forms and Razor.
+
+- Use C#, ASP.NET Core MVC, Microsoft SQL Server and connected ADO.NET
+  with Microsoft.Data.SqlClient.
+- Write controllers and Razor views by hand, including CRUD. Do not use
+  automatic scaffolding, even where the slides demonstrate generated views.
+- Write SQL directly in controller actions. Use SqlConnection and SqlCommand,
+  open the connection for the operation and dispose resources with using.
+  Read with SqlDataReader and use ExecuteNonQuery for writes.
+- Bind input through named SQL parameters. Never concatenate input into SQL.
+- Use Data Annotations on models and check ModelState.IsValid before writes.
+- Avoid Entity Framework, repositories, additional frameworks and unnecessary layers.
+- Read DefaultConnection from configuration. Keep credentials in environment
+  variables or user secrets. Commit only non-sensitive configuration.
+
+## Database
+
+Use exactly these four tables and columns. Each Id is a primary key.
+
+| Table | Columns |
+| --- | --- |
+| Categorie | Id, Nom |
+| Fournisseur | Id, Nom, Telephone, Email |
+| Produit | Id, Nom, Prix, Quantite, CategorieId, FournisseurId |
+| MouvementStock | Id, ProduitId, Type, Quantite, Date |
+
+Produit.CategorieId references Categorie.Id and Produit.FournisseurId references
+Fournisseur.Id. MouvementStock.ProduitId references Produit.Id.
